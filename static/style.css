@@ -1005,3 +1005,14 @@ img { max-width: 100%; height: auto; display: block; }
   .variant-size  { font-size: 13px; }
   .variant-price { font-size: 11px; }
 }
+
+/* Footer social links */
+.footer-social { display: flex; gap: 10px; margin-top: 16px; }
+.footer-social a {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 34px; height: 34px; border-radius: 50%;
+  background: rgba(255,255,255,0.12); color: #fff;
+  transition: background 0.2s ease;
+}
+.footer-social a:hover { background: rgba(255,255,255,0.25); color: #fff; }
+.footer-social svg { width: 16px; height: 16px; }
