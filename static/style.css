@@ -1016,3 +1016,5 @@ img { max-width: 100%; height: auto; display: block; }
 }
 .footer-social a:hover { background: rgba(255,255,255,0.25); color: #fff; }
 .footer-social svg { width: 16px; height: 16px; }
+
+.footer .category-children, .shop-sidebar .category-children { padding-inline-start: 16px; margin-top: 6px; }
