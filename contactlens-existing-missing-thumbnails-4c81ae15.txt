@@ -1,0 +1,19 @@
+ContactLens: six existing missing catalog thumbnails
+Verified December 17, 2026
+
+These six URLs already returned HTTP 404 on the pre-push release. After the GitHub deploy they return homepage HTML with HTTP 200 instead of an image. Restoring the custom 404 will correct the status for missing URLs, but it will not restore the thumbnail pixels. Treat the thumbnails as a separate fix: use the correct image for each product or update the card to use a verified existing variant.
+
+1. https://contactlens.pk/images/generated/products/bella-lens-solution-430x430.jpg
+   Used on https://contactlens.pk/solutions/, https://contactlens.pk/bella-contact-lenses/, and https://contactlens.pk/colored-lenses/.
+2. https://contactlens.pk/images/generated/products/comfort-solution-430x430.jpg
+   Used on https://contactlens.pk/solutions/.
+3. https://contactlens.pk/images/generated/products/dura-plus-430x430.jpg
+   Used on https://contactlens.pk/solutions/.
+4. https://contactlens.pk/images/generated/products/p2-penta-plex-solution-430x430.jpg
+   Used on https://contactlens.pk/solutions/.
+5. https://contactlens.pk/images/generated/products/solite-multi-function-kit-430x430.jpg
+   Used on https://contactlens.pk/solutions/.
+6. https://contactlens.pk/images/generated/products/ultimate-lens-solution-430x430.jpg
+   Used on https://contactlens.pk/solutions/.
+
+The seventh item from the original mirror check, /tools/virtual-try-on/blobOrFile, is not an image URL. It came from treating the JavaScript variable passed to a file reader as a URL. No request for it is needed for Virtual Try-On.
