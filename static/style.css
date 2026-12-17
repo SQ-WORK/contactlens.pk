@@ -270,10 +270,12 @@ img { max-width: 100%; height: auto; display: block; }
   overflow-x: auto;
 }
 .tab-header {
+  appearance: none; background: transparent; border: 0; font-family: inherit;
   padding: 10px 0; font-size: 14px; font-weight: 500;
   color: var(--text-muted); cursor: pointer; white-space: nowrap;
   border-bottom: 2px solid transparent; margin-bottom: -1px;
 }
+.tab-header:focus-visible { outline: 2px solid var(--green-dark); outline-offset: -3px; }
 .tab-header.active { color: var(--text); border-bottom-color: var(--green-dark); }
 .tab-content { padding: 20px 0; }
 .tab-pane { display: none; }

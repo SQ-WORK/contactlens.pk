@@ -14,6 +14,12 @@
 /dahab-contact-lenses/   /dahab-lenses/   301
 /dahab-contact-lenses    /dahab-lenses/   301
 
+# Former vial product URLs: preserve existing links.
+/al-irshad-lens-vial-pack/    /colored-contact-lens-vial-pack/    301
+/al-irshad-lens-vial-pack    /colored-contact-lens-vial-pack/    301
+/product/al-irshad-lens-vial-pack/    /colored-contact-lens-vial-pack/    301
+/product/al-irshad-lens-vial-pack    /colored-contact-lens-vial-pack/    301
+
 # Yoast canonical mismatch fix: /product/{slug}/ → /{slug}/
 /product/:slug/    /:slug/    301
 /product/:slug     /:slug/    301

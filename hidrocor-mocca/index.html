@@ -26,7 +26,7 @@
 
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 
-  <link rel="stylesheet" href="/static/style.css?v=10">
+  <link rel="stylesheet" href="/static/style.css?v=tab-a11y-1">
 
   
   <script type="application/ld+json">
@@ -413,7 +413,7 @@
       
     </nav>
     <a href="https://wa.me/923219455233?text=Hi%21%20I%27m%20interested%20in%20your%20contact%20lenses.%20Please%20share%20details."
-       class="header-cta" rel="noopener">
+       class="header-cta" rel="noopener" aria-label="Chat on WhatsApp: +92 321 9455233">
       <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
       <span class="label">+92 321 9455233</span>
     </a>
@@ -663,12 +663,12 @@
 
     
     <div class="product-tabs">
-      <div class="tab-headers">
-        <span class="tab-header active" data-tab="desc">Description</span>
-        <span class="tab-header" data-tab="info">Specifications</span>
+      <div class="tab-headers" role="tablist" aria-label="Product details">
+        <button type="button" class="tab-header active" id="product-tab-desc" role="tab" aria-selected="true" aria-controls="desc" tabindex="0" data-tab="desc">Description</button>
+        <button type="button" class="tab-header" id="product-tab-info" role="tab" aria-selected="false" aria-controls="info" tabindex="-1" data-tab="info">Specifications</button>
       </div>
       <div class="tab-content">
-        <div class="tab-pane active" id="desc">
+        <div class="tab-pane active" id="desc" role="tabpanel" aria-labelledby="product-tab-desc" tabindex="0">
           <div class="description-content">
             <p><strong>Solotica Mocca</strong> is from the Solotica Hidrocor collection. Brazilian-manufactured premium colored contact lenses recognized globally for natural-looking pigmentation. Renowned for the most realistic colored lens appearance on dark eyes.</p><p><strong>Key features:</strong></p><ul><li>Brazilian premium manufacturing</li><li>Solid pigment with no limbal ring. Natural look</li><li>Monthly or yearly replacement schedules available</li><li>Available with prescription power on request</li></ul>
 <h2>Key Features</h2>
@@ -752,7 +752,7 @@
             </div>
           
         </div>
-        <div class="tab-pane" id="info">
+        <div class="tab-pane" id="info" role="tabpanel" aria-labelledby="product-tab-info" tabindex="0" hidden>
           <table class="spec-table">
             
             
@@ -1089,14 +1089,33 @@
 
 
 <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
-  // Tab switcher
-  document.querySelectorAll('.tab-header').forEach(h => {
-    h.addEventListener('click', () => {
-      const tab = h.dataset.tab;
-      document.querySelectorAll('.tab-header').forEach(x => x.classList.remove('active'));
-      document.querySelectorAll('.tab-pane').forEach(x => x.classList.remove('active'));
-      h.classList.add('active');
-      document.getElementById(tab).classList.add('active');
+// Accessible product tabs. Arrow, Home, and End keys move between tabs.
+  document.querySelectorAll('.tab-headers[role="tablist"]').forEach(function(list) {
+    const tabs = Array.from(list.querySelectorAll('[role="tab"]'));
+    function activate(chosen, moveFocus) {
+      tabs.forEach(function(tab) {
+        const active = tab === chosen;
+        const panel = document.getElementById(tab.getAttribute('aria-controls'));
+        tab.classList.toggle('active', active);
+        tab.setAttribute('aria-selected', String(active));
+        tab.tabIndex = active ? 0 : -1;
+        if (panel) {
+          panel.classList.toggle('active', active);
+          panel.hidden = !active;
+        }
+      });
+      if (moveFocus) chosen.focus();
+    }
+    tabs.forEach(function(tab, i) {
+      tab.addEventListener('click', function() { activate(tab, false); });
+      tab.addEventListener('keydown', function(e) {
+        const len = tabs.length;
+        const position = { ArrowRight: (i + 1) % len, ArrowLeft: (i + len - 1) % len,
+                           Home: 0, End: len - 1 }[e.key];
+        if (typeof position !== 'number') return;
+        e.preventDefault();
+        activate(tabs[position], true);
+      });
     });
   });
 
@@ -1184,7 +1203,7 @@
 (function(){
   var idx=null,loadingP=null,input,resultsEl,form,activeIdx=-1;
   function loadIdx(){if(idx)return Promise.resolve(idx);if(loadingP)return loadingP;
-    loadingP=fetch('/static/search-index.json').then(function(r){return r.json();})
+    loadingP=fetch('/static/search-index.json?v=catalog-20261217').then(function(r){return r.json();})
       .then(function(d){idx=d;return d;}).catch(function(){idx=[];return[];});
     return loadingP;}
   function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
